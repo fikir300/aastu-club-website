@@ -36,7 +36,7 @@ const Contact = () => {
           >
             {[
               { icon: <Mail />, label: "Email", val: "aastu.ai.and.robotics.club@gmail.com", desc: "For official inquiries" },
-              { icon: <MapPin />, label: "Location", val: "Block 78, Room 402", desc: "AASTU Campus, Addis Ababa" },
+              { icon: <MapPin />, label: "Location", val: "Block 78, third floor", desc: "AASTU Campus, Addis Ababa" },
               { icon: <Globe />, label: "Social", val: "@aastu_ai_and_robotics_club", desc: "Follow our daily builds" }
             ].map((node, i) => (
               <div key={i} className="group p-6 bg-white/5 border-l-2 border-orange-500/30 hover:border-orange-500 hover:bg-white/10 transition-all backdrop-blur-md">

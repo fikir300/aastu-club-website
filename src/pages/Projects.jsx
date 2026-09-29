@@ -24,7 +24,7 @@ const Projects = () => {
       tech: ["Python", "VEX V5", "AI"],
       status: "Completed",
       // ADD YOUR GITHUB LINK HERE
-      githubUrl: "https://github.com/AASTU-AI-Robotics/Team-Moa",
+      githubUrl: "https://github.com/fikir300/Moa",
       accomplishments: [
         "Design Award: 2025/26 Pan African VEX Push Back Competition"
       ]
