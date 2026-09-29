@@ -1,8 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Send, MessageSquare, Globe } from 'lucide-react';
+import { Mail, MapPin, Send, Globe } from 'lucide-react';
 
 const Contact = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Handle submission logic or fallback to mailto
+    window.location.href = 'mailto:aastu.ai.and.robotics.club@gmail.com';
+  };
+
   return (
     <div className="min-h-screen bg-[#000814] text-white pt-32 pb-20 px-6 overflow-hidden relative">
       
@@ -64,7 +70,7 @@ const Contact = () => {
             {/* Form Glow */}
             <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-blue-600 rounded-2xl blur opacity-20"></div>
             
-            <form className="relative bg-[#000814] border border-white/10 p-8 md:p-10 rounded-2xl space-y-6">
+            <form onSubmit={handleSubmit} className="relative bg-[#000814] border border-white/10 p-8 md:p-10 rounded-2xl space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="font-['Orbitron'] text-[10px] tracking-[0.2em] text-gray-400">OPERATOR NAME</label>
@@ -72,6 +78,7 @@ const Contact = () => {
                     type="text" 
                     className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50 transition-all text-white"
                     placeholder="Enter Name"
+                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -80,6 +87,7 @@ const Contact = () => {
                     type="email" 
                     className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50 transition-all text-white"
                     placeholder="operator@network.com"
+                    required
                   />
                 </div>
               </div>
@@ -87,24 +95,20 @@ const Contact = () => {
               <div className="space-y-2">
                 <label className="font-['Orbitron'] text-[10px] tracking-[0.2em] text-gray-400">MESSAGE PACKET</label>
                 <textarea 
-                  rows="4" 
+                  rows={4} 
                   className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50 transition-all text-white resize-none"
                   placeholder="Type your message here..."
+                  required
                 ></textarea>
               </div>
 
               <button 
                 type="submit"
-                className="w-full group relative flex items-center justify-center gap-3 bg-orange-600 hover:bg-orange-500 py-4 rounded-lg overflow-hidden transition-all shadow-[0_0_20px_rgba(255,140,0,0.3)]"
+                className="w-full group relative flex items-center justify-center gap-3 bg-orange-600 hover:bg-orange-500 py-4 rounded-lg overflow-hidden transition-all shadow-[0_0_20px_rgba(255,140,0,0.3)] cursor-pointer"
               >
-                <span className="font-['Orbitron'] font-bold tracking-[0.3em] z-10">Send message</span>
+                <span className="font-['Orbitron'] font-bold tracking-[0.3em] z-10">SEND MESSAGE</span>
                 <Send size={18} className="group-hover:translate-x-2 group-hover:-translate-y-1 transition-transform z-10" />
-                <button 
-  onClick={() => window.location.href = 'mailto:aastu.ai.and.robotics.club@gmail.com'}
-  className="..."
->
-
-</button>
+                
                 {/* Button Hover Animation Effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               </button>
